@@ -46,13 +46,14 @@ public class OrderService {
             );
         }
         // start payment process
-        var PaymentRequest = new PaymentRequest(
+        var paymentRequest = new PaymentRequest(
                 request.amount(),
                 request.paymentMethod(),
                 order.getId(),
                 order.getReference(),
                 customer
         );
+        paymentClient.requestOrderPayment(paymentRequest);
         // send order confirmation -> notification ms(kafka)
         orderProducer.sendOrderConfirmation(
                 new OrderConfirmation(
