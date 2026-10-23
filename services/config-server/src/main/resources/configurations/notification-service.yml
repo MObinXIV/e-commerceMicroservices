@@ -3,7 +3,7 @@ spring:
     mongodb:
       username: mohamed
       password: mohamed
-      host: localhost
+      host: "[::1]"
       port: 27017
       database: customer
       authentication-database: admin
@@ -16,7 +16,7 @@ spring:
       value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
       properties:
         spring.json.trusted.packages: '*'
-        spring.json.type.mapping: orderConfirmation:com.mobin.ecommerce.kafka.OrderConfirmation,paymentConfirmation:com.mobin.ecommerce.notification.PaymentNotificationRequest
+        spring.json.type.mapping: orderConfirmation:com.mobin.ecommerce.kafka.order.OrderConfirmation,paymentConfirmation:com.mobin.ecommerce.kafka.payment.PaymentConfirmation
 
   mail:
     host: localhost

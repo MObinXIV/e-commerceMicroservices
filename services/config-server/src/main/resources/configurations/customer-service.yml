@@ -3,7 +3,7 @@ spring:
     mongodb:
       username: mohamed
       password: mohamed
-      host: localhost
+      host: "[::1]"
       port: 27017
       database: customer
       authentication-database: admin
